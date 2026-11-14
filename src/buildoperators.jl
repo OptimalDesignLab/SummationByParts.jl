@@ -1,9 +1,20 @@
 # This file gathers together functions used to build the SBP operators
 
 function _lsq_solve(A::AbstractMatrix{T}, b::AbstractVecOrMat{T}) where {T}
-  if _supports_svd(T)
-    return pinv(A) * b
-  end
+    if _supports_svd(T)
+      try
+        return pinv(A) * b
+      catch err
+        if !(err isa LinearAlgebra.LAPACKException && err.info > 0)
+          rethrow()
+        end
+      end
+
+      F = svd(A; alg=LinearAlgebra.QRIteration())
+      cutoff = eps(real(float(oneunit(T)))) * min(size(A)...) * maximum(F.S)
+      inv_singular_values = map(s -> s > cutoff ? inv(s) : zero(s), F.S)
+      return F.V * (Diagonal(inv_singular_values) * (F.U' * b))
+    end
 
   if T <: BigFloat
     # Mixed-precision solve: Float64 least-squares + BigFloat refinement.
