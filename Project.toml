@@ -1,6 +1,6 @@
 name = "SummationByParts"
 uuid = "55d25451-638a-4804-8089-59924bcb4a40"
-version = "0.2.5"
+version = "0.2.6"
 
 [deps]
 DataStructures = "864edb3b-99cc-5e75-8d2d-829cb0a9cfe8"
@@ -14,7 +14,7 @@ SpecialFunctions = "276daf66-3868-5448-9aa4-cd146d93841b"
 [compat]
 DataStructures = "0.19"
 LineSearches = "7"
-Optim = "1"
+Optim = "1, 2"
 SpecialFunctions = "2"
 julia = "1.10"
 
