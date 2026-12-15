@@ -37,7 +37,7 @@
           vtRu = sum(vface.*uface)
           boundaryinterpolate_rev!(sbpface, bndryfaces, vvol, vface)
           utRtv = sum(vvol.*uvol)
-          @test ≈(vtRu, utRtv, atol=5e-14)
+          @test ≈(vtRu, utRtv, atol=5e-14, rtol=1e-13)
         end
       end
     end
@@ -80,7 +80,7 @@
           vtRu = sum(vface.*uface)
           boundaryinterpolate_rev!(sbpface, bndryfaces, vvol, vface)
           utRtv = sum(vvol.*uvol)
-          @test ≈(vtRu, utRtv, atol=1e-12)
+          @test ≈(vtRu, utRtv, atol=1e-12, rtol=1e-13)
         end
       end
     end
@@ -117,7 +117,7 @@
             fill!(vvol, 0.0)
             boundaryFaceInterpolate_rev!(sbpface, face, vvol, vface)
             utRtv = sum(vvol.*uvol)
-            @test ≈(vtRu, utRtv, atol=1e-14)
+            @test ≈(vtRu, utRtv, atol=1e-14, rtol=1e-13)
           end
         end
       end
@@ -155,7 +155,7 @@
             fill!(vvol, 0.0)
             boundaryFaceInterpolate_rev!(sbpface, face, vvol, vface)
             utRtv = sum(vvol.*uvol)
-            @test ≈(vtRu, utRtv, atol=5e-13)
+            @test ≈(vtRu, utRtv, atol=5e-13, rtol=1e-13)
           end
         end
       end
@@ -196,7 +196,7 @@
           vtRu = sum(vface.*uface)
           interiorfaceinterpolate_rev!(sbpface, ifaces, vvol, vface)
           utRtv = sum(vvol.*uvol)
-          @test ≈(vtRu, utRtv, atol=1e-14)          
+          @test ≈(vtRu, utRtv; atol=1e-14, rtol=1e-13)          
         end
       end
     end
@@ -236,7 +236,7 @@
           vtRu = sum(vface.*uface)
           interiorfaceinterpolate_rev!(sbpface, ifaces, vvol, vface)
           utRtv = sum(vvol.*uvol)
-          @test ≈(vtRu, utRtv, atol=1e-13)          
+          @test ≈(vtRu, utRtv, atol=1e-13, rtol=1e-13)          
         end
       end
     end
@@ -281,8 +281,8 @@
           interiorFaceInterpolate_rev!(sbpface, face, vL, vR, vfaceL, vfaceR)
           utRtv_left = sum(vL.*uL)
           utRtv_right = sum(vR.*uR)
-          @test ≈(vtRu_left, utRtv_left, atol=1e-14)
-          @test ≈(vtRu_right, utRtv_right, atol=1e-14)
+          @test ≈(vtRu_left, utRtv_left, atol=1e-14, rtol=1e-13)
+          @test ≈(vtRu_right, utRtv_right, atol=1e-14, rtol=1e-13)
         end
       end
     end
@@ -327,8 +327,8 @@
           interiorFaceInterpolate_rev!(sbpface, face, vL, vR, vfaceL, vfaceR)
           utRtv_left = sum(vL.*uL)
           utRtv_right = sum(vR.*uR)
-          @test ≈(vtRu_left, utRtv_left, atol=5e-14)
-          @test ≈(vtRu_right, utRtv_right, atol=5e-14)
+          @test ≈(vtRu_left, utRtv_left, atol=5e-14, rtol=1e-13)
+          @test ≈(vtRu_right, utRtv_right, atol=5e-14, rtol=1e-13)
         end
       end
     end

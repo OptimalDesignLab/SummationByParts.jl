@@ -38,6 +38,11 @@
         for d = 1:4
           sbp = ($TSBP)(degree=d)
           x = 2.0*rand(2,numpoints) .- 1.0
+          for point in eachcol(x)
+              if sum(point) > 0
+                  point .*= -1
+              end
+          end
           R = SummationByParts.buildinterpolation(sbp, x)
           xsbp = calcnodes(sbp)
           # loop over all monomials

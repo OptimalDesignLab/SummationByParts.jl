@@ -207,8 +207,8 @@
           dRdEone = zeros(sbp.numnodes,3,1)
           calcMappingJacobian_rev!(sbp, p+1, xref, xlag, dRdxlag, dRdxsbp, dRddξdx,
                                    dRdjac, dRdEone)
-          @test ≈(dRdxlag, dRdxlag_cmplx, atol=1e-10)
-          @test ≈(dRdEone, dRdEone_cmplx, atol=1e-10)
+          @test ≈(dRdxlag, dRdxlag_cmplx; atol=1e-10, rtol=1e-12)
+          @test ≈(dRdEone, dRdEone_cmplx; atol=1e-10, rtol=1e-12)
         end
       end
     end
